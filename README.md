@@ -1,65 +1,97 @@
 📘 Offline PDF Chatbot — RAG System Using FastAPI, ChromaDB & Ollama
-AI-Powered Search & Chat Over Government / Academic PDFs — Fully Offline
+🔒 AI‑Powered, Fully Offline Document Search & Chat System
+<p align="center"> <img src="https://img.shields.io/badge/Framework-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" /> <img src="https://img.shields.io/badge/VectorDB-ChromaDB-purple?style=for-the-badge" /> <img src="https://img.shields.io/badge/LLM-Ollama-blue?style=for-the-badge" /> <img src="https://img.shields.io/badge/Mode-Offline-success?style=for-the-badge" /> </p>
 📝 Project Overview
 The Offline PDF Chatbot is a Retrieval-Augmented Generation (RAG) system that allows users to:
 
-Upload PDF documents
+📤 Upload PDF documents
 
-Automatically extract, chunk & index text
+🔍 Extract & chunk text into meaningful segments
 
-Generate embeddings without internet
+🧠 Generate offline embeddings (no internet needed)
 
-Chat with the documents using Ollama LLMs (e.g., Mistral, Llama3)
+🤖 Chat with the PDFs using local Ollama LLMs
 
-Receive answers with page-level citations
+📚 Receive page‑level citations for every answer
 
-This project runs 100% locally, making it suitable for:
+This system works 100% offline, making it ideal for:
 
-✅ College major/minor projects
-✅ Government/enterprise offline environments
-✅ Research document assistants
-✅ Privacy‑first document analysis
+✔ College major/minor projects
+✔ Government / enterprise secure environments
+✔ Research & academic document analysis
+✔ Privacy‑focused deployments
 
 🚀 Key Features
 🔍 RAG-Based Question Answering
-Extracts text from PDFs
+Extracts raw text from PDFs
 
-Breaks content into context-aware chunks
+Chunks intelligently
 
-Stores them in ChromaDB
+Stores embeddings inside ChromaDB
 
-Fetches relevant chunks & feeds them to Ollama for answering
+Retrieves relevant chunks
 
-📄 PDF Upload & Storage
-Supports multiple PDFs
+Feeds them into Ollama for LLM-powered answers
 
-Stores metadata (pages, size, tags, summary, etc.)
+📄 PDF Upload & Metadata Storage
+Upload multiple PDFs at once
 
-Assigns unique document IDs
+Auto-generate metadata:
 
-🧠 Local Embeddings (No Internet Required)
-Uses a custom numeric embedding generator (lightweight & offline), allowing ChromaDB to function even without GPU or heavy models.
+page count
+
+file size
+
+ingestion date
+
+tags and summary
+
+🧠 Local Embeddings (Completely Offline)
+Uses a lightweight custom embedding generator to avoid GPU, internet, or heavy models.
+
+Embeddings include:
+
+text length
+
+whitespace count
+
+digit count
+
+uppercase count
+
+This ensures ChromaDB works offline, reliably.
 
 🤖 LLM Answering Using Ollama
-Supports:
+Supports all Ollama models, including:
 
 mistral:latest
 
 llama3:latest
 
-Any Ollama-compatible model
+tinyllama
 
-📡 REST API Endpoints
-Built using FastAPI, enabling easy frontend integration.
+Any custom model
 
-🏗️ Tech Stack
-Component	Technology
+Handles:
+
+Simple Q&A
+
+Policy analysis
+
+Summary mode
+
+📡 REST API (FastAPI)
+Easy integration with any frontend:
+React, Vue, HTML, Flutter, etc.
+
+🛠️ Tech Stack
+Component	Technology Used
 Backend	FastAPI
 Vector Database	ChromaDB
 LLM Runtime	Ollama
-Embedding Generator	Custom offline embeddings
-PDF Processing	PyPDF
-Frontend (Optional)	React / HTML / Anything
+Embedding Engine	Custom Offline Embeddings
+PDF Parsing	PyPDF
+Frontend (optional)	React / HTML
 📁 Project Folder Structure
 offline-pdf-chatbot/
 │── main.py
@@ -72,55 +104,51 @@ offline-pdf-chatbot/
 │── frontend/ (optional)
 │── models/ (optional)
 ⚙️ Installation & Setup
-1. Install Dependencies
+1️⃣ Install Dependencies
 pip install -r requirements.txt
-2. Install & Run Ollama
-Download Ollama →
-https://ollama.ai/download
+2️⃣ Install & Run Ollama
+Download Ollama:
+🔗 https://ollama.ai/download
 
-Start Ollama service:
+Start service:
 
 ollama serve
-Pull Mistral model:
+Pull model:
 
 ollama pull mistral
-3. Start FastAPI Backend
+3️⃣ Start FastAPI Backend
 uvicorn main:app --reload --port 8000
-Backend will run at:
-
+Backend:
 🔗 http://localhost:8000
-Docs at:
+
+API Docs:
 🔗 http://localhost:8000/docs
 
 📤 How to Upload PDFs
-Send a POST request:
+Send a POST request to:
 
 POST /api/admin/upload
-
 Form Data:
 
 admin_token = supersecureadmintoken
 
-files[] = yourpdf.pdf
+files[] = your-file.pdf
 
-If successful:
+Response example:
 
 {
   "message": "Upload complete",
-  "docs": [...metadata...]
+  "docs": [...]
 }
 💬 How to Ask Questions
 POST /api/chat
-
-Body:
-
+Example JSON:
 {
   "question": "What is the document about?",
   "scope": "all",
   "mode": "simple"
 }
-Chatbot returns:
-
+Response:
 {
   "answer": "...",
   "sources": [
@@ -131,37 +159,41 @@ Chatbot returns:
     }
   ]
 }
-🧪 Modes
+🧪 Chat Modes
 Mode	Description
-simple	Normal answers
-policy	Clause-focused, government-style
-summary	Short bullet summaries
-🧹 Data Directory
-All stored automatically inside:
+simple	Normal conversational answer
+policy	Extracts clauses, rules, penalties
+summary	Produces concise bullet summaries
+🧹 Data Storage
+All files automatically stored inside data/:
 
 data/
-│── pdfs/       (original PDFs)
+│── pdfs/       (uploaded PDFs)
 │── chroma/     (vector DB)
 │── docs.json   (metadata)
 🛠️ Project Highlights
-✔ Offline RAG
+✔ Fully Offline RAG
 ✔ Zero external API calls
-✔ Works on Windows, Linux, macOS
-✔ Supports multiple PDFs
-✔ Gives citations with pages
-🧑‍💻 Future Enhancements
-Replace numeric embeddings with real embedding model (e.g., nomic-embed-text)
+✔ Runs on Windows, Linux, macOS
+✔ Multiple PDF support
+✔ Page‑level citations
+✔ Clean, modular backend
 
-Add a fancy web UI
+🌱 Future Enhancements
+Replace numeric embeddings with real pretrained models
 
-Multi-user role-based admin panel
+Build advanced frontend UI
 
-Advanced search filters
+Add multi-user admin system
+
+Add semantic search filters
+
+Improve chunking pipeline
+
+👤 Contributor
+👩‍💻 Smriti Mahajan
+
+Under the guidance of professors & project mentors.
 
 📜 License
-MIT License – Free to use, modify & distribute.
-
-💡 Contributor
-👤 Smriti Mahajan
-🤝 Guided by Professors & Project Mentors
-
+MIT License — open for personal & academic use.
