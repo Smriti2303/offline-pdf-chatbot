@@ -161,8 +161,7 @@ Advanced search filters
 📜 License
 MIT License – Free to use, modify & distribute.
 
-💡 Contributors
+💡 Contributor
 👤 Smriti Mahajan
-👤 Team Members
 🤝 Guided by Professors & Project Mentors
 
