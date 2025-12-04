@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin PDF Upload Test</title>
+</head>
+<body>
+  <h1>Admin PDF Upload Test</h1>
+  <p>
+    This form sends PDFs directly to
+    <code>http://localhost:8000/api/admin/upload</code> without JavaScript.
+  </p>
+
+  <form
+    action="http://localhost:8000/api/admin/upload"
+    method="post"
+    enctype="multipart/form-data"
+    target="_blank"
+  >
+    <div>
+      <label>Admin token:</label>
+      <input
+        type="text"
+        name="admin_token"
+        value="supersecureadmintoken"
+        style="width: 260px"
+      />
+    </div>
+
+    <div style="margin-top: 8px;">
+      <label>Select PDFs:</label>
+      <input type="file" name="files" multiple accept="application/pdf" />
+    </div>
+
+    <div style="margin-top: 12px;">
+      <button type="submit">Upload & Ingest</button>
+    </div>
+  </form>
+
+  <p style="margin-top: 10px; font-size: 0.9rem;">
+    After a successful upload, open
+    <code>http://localhost:8000/api/docs</code> in your browser to see the
+    ingested documents metadata.
+  </p>
+</body>
+</html>

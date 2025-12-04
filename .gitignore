@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.env
+venv/
+.venv/
+
+# Node / frontend stuff (if any in future)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Chroma & data (keep repo light, you can regenerate on server)
+data/chroma/
+data/pdfs/

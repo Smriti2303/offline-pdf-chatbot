@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gov PDF Chatbot – Offline Console</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <div class="brand-logo">🛡️</div>
+          <div class="brand-text">
+            <div class="brand-title">Gov PDF Chatbot</div>
+            <div class="brand-subtitle">Offline · Secure · Admin Curated</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-bar">
+          <input
+            id="global-search"
+            type="text"
+            placeholder="Search document titles, departments, years..."
+          />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="pill offline-pill">
+          <span class="dot"></span>
+          Offline Model
+        </div>
+
+        <div class="pill role-pill" title="Configured on backend">
+          👤 Role: Admin
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+          🌓
+        </button>
+
+        <button id="upload-btn" class="primary-btn" title="Admin-only upload">
+          📂 Admin Upload
+        </button>
+        <input
+          id="pdf-upload"
+          type="file"
+          accept="application/pdf"
+          multiple
+          style="display: none"
+        />
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="app-layout">
+      <!-- Sidebar: Documents -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div>
+            <h2>Document Library</h2>
+            <p class="sidebar-subtitle">Admin-managed PDFs only</p>
+          </div>
+          <span id="doc-count" class="badge">0 docs</span>
+        </div>
+
+        <div class="sidebar-filters">
+          <label class="field">
+            <span class="field-label">Department</span>
+            <select id="filter-department">
+              <option value="all">All</option>
+              <option value="Finance">Finance</option>
+              <option value="Health">Health</option>
+              <option value="Education">Education</option>
+              <option value="Agriculture">Agriculture</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Year</span>
+            <select id="filter-year">
+              <option value="all">All</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="doc-list" class="doc-list">
+          <!-- Document cards rendered by JS -->
+        </div>
+      </aside>
+
+      <!-- Chat Area -->
+      <section class="chat-pane">
+        <div class="chat-header">
+          <div class="chat-scope">
+            <span class="scope-label">Ask in:</span>
+            <select id="scope-select">
+              <option value="all">All Documents</option>
+              <option value="selected">Selected Document Only</option>
+            </select>
+          </div>
+
+          <div class="chat-modes">
+            <button class="mode-btn active" data-mode="simple">
+              💬 Simple
+            </button>
+            <button class="mode-btn" data-mode="policy">
+              ⚖ Policy Mode
+            </button>
+            <button class="mode-btn" data-mode="summary">
+              📑 Summarize
+            </button>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <!-- Messages rendered by JS -->
+        </div>
+
+        <form id="chat-form" class="chat-input-bar">
+          <textarea
+            id="chat-input"
+            rows="1"
+            placeholder="Ask a question about the uploaded government documents..."
+          ></textarea>
+          <div class="chat-input-actions">
+            <span id="selected-doc-label" class="selected-doc-label">
+              Scope: All documents
+            </span>
+            <button type="submit" class="primary-btn">
+              ▶ Ask
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Detail / Preview Panel -->
+      <aside class="detail-pane">
+        <div class="detail-header">
+          <h2>Document Preview</h2>
+          <button id="toggle-detail" class="icon-btn" title="Collapse panel">
+            ⮜
+          </button>
+        </div>
+
+        <div id="detail-content" class="detail-content">
+          <!-- Filled by JS -->
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
