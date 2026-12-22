@@ -1,3 +1,9 @@
+## Interactive portfolio demo
+
+[**Open the browser-only document search preview**](https://smriti2303.github.io/smriti-portfolio/demos/lab/?project=offline) — uses fictional sample excerpts and deterministic keyword retrieval. It does not run the original Ollama, ChromaDB or FastAPI backend.
+
+**Configuration security:** generate your own token locally. Do not commit real tokens or use example values for a deployed service. Rotate any token previously used in a public repository.
+
 📘 Offline PDF Chatbot — RAG System Using FastAPI, ChromaDB & Ollama
 🔒 AI‑Powered, Fully Offline Document Search & Chat System
 <p align="center"> <img src="https://img.shields.io/badge/Framework-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" /> <img src="https://img.shields.io/badge/VectorDB-ChromaDB-purple?style=for-the-badge" /> <img src="https://img.shields.io/badge/LLM-Ollama-blue?style=for-the-badge" /> <img src="https://img.shields.io/badge/Mode-Offline-success?style=for-the-badge" /> </p>
@@ -130,7 +136,7 @@ Send a POST request to:
 POST /api/admin/upload
 Form Data:
 
-admin_token = supersecureadmintoken
+admin_token = "REPLACE_WITH_YOUR_OWN_RANDOM_TOKEN"
 
 files[] = your-file.pdf
 
