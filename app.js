@@ -107,8 +107,9 @@ async function apiChat(question) {
 
 async function apiUpload(files) {
   const formData = new FormData();
-  // TODO: change this token in main.py AND here
-  formData.append("admin_token", "supersecureadmintoken");
+  const adminToken = window.prompt("Enter configured admin token for this upload");
+  if (!adminToken) throw new Error("Upload cancelled: token required");
+  formData.append("admin_token", adminToken);
   for (const f of files) {
     formData.append("files", f);
   }

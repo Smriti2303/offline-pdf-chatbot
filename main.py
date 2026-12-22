@@ -36,7 +36,7 @@ OLLAMA_BASE_URL = "http://localhost:11434"
 OLLAMA_LLM_MODEL = "tinyllama:latest"  # you already have this
 
 # Simple admin token (change in real use!)
-ADMIN_TOKEN = "supersecureadmintoken"
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")
 
 # ========================================================
 # Vector DB Initialization (Chroma)
@@ -104,7 +104,7 @@ class DocMeta(BaseModel):
 # ========================================================
 
 def require_admin(token: str = Form(..., alias="admin_token")):
-    if token != ADMIN_TOKEN:
+    if not ADMIN_TOKEN or not __import__('hmac').compare_digest(token, ADMIN_TOKEN):
         raise HTTPException(status_code=401, detail="Invalid admin token")
     return True
 
